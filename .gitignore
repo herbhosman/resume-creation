@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+config/applicant-profile.json
+config/google-service-account.json
+**/account-credentials.txt
+**/google-service-account.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Personal resume source and exports
+resume/source/resume.json
+resume/source/resume.md
+resume/source/*.ingested.md
+resume/exports/**
+!resume/exports/.gitkeep
+resume/job-exports/**
+!resume/job-exports/.gitkeep
+
+# Legacy root files (migrate to config/ and resume/source/)
+/applicant-profile.json
+/com.herb.aem-apply.plist
+/resume.md
+/resume/resume.json
+/resume/resume.md
+/resume/herbert-*.md
+
+# Generated PDFs and binaries
+**/*.pdf
+*.png
+
+# Logs and runtime
+*.log
+/tmp/
+/tmp/aem-*
+/tmp/aem-ea-limit-hit
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Fonts (download separately; see README)
+fonts/*.ttf
+
+# Deploy artifacts with local paths
+deploy/*.plist
+!deploy/*.plist.example

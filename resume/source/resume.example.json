@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Jane Applicant",
+    "label": "Software Engineer | Adobe AEM",
+    "email": "you@example.com",
+    "phone": "555-555-0100",
+    "location": { "city": "Your City", "region": "CA" },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://linkedin.com/in/your-handle",
+        "username": "your-handle"
+      }
+    ],
+    "summary": "Replace with your professional summary. Tailor per role."
+  },
+  "work": [
+    {
+      "company": "Example Corp",
+      "position": "Software Engineer",
+      "location": "Remote",
+      "startDate": "2020-01",
+      "summary": "Describe impact with metrics.",
+      "highlights": ["Achievement one", "Achievement two"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example University",
+      "area": "Computer Science",
+      "studyType": "Bachelor",
+      "endDate": "2018"
+    }
+  ],
+  "skills": [
+    { "name": "Languages", "keywords": ["Java", "JavaScript", "Python"] },
+    { "name": "Platforms", "keywords": ["Adobe AEM", "React"] }
+  ]
+}

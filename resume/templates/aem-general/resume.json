@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Jane Applicant",
+    "label": "AEM Developer | Java, React, Content Fragments, and Dispatcher",
+    "email": "you@example.com",
+    "phone": "555-555-0100",
+    "location": { "city": "Your City", "region": "CA" },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://linkedin.com/in/your-handle",
+        "username": "your-handle"
+      }
+    ],
+    "summary": "Adobe Experience Manager developer. Customize this template per job family (AEM, Workday SWE, etc.)."
+  },
+  "work": [
+    {
+      "company": "Self-employed",
+      "position": "Freelance Software Engineer",
+      "location": "Remote",
+      "startDate": "2023-01",
+      "summary": "Contract delivery and automation.",
+      "highlights": ["Built AEM components in Java and HTL", "Workflow automation with human-in-the-loop guardrails"]
+    },
+    {
+      "company": "Example Enterprise",
+      "position": "Senior Software Engineer",
+      "location": "Remote",
+      "startDate": "2020-01",
+      "endDate": "2023-01",
+      "summary": "High-traffic digital experiences.",
+      "highlights": ["AEM releases and production debugging", "Cross-functional delivery"]
+    }
+  ],
+  "education": [],
+  "skills": [
+    { "name": "AEM", "keywords": ["Java", "HTL", "Sling", "Dispatcher", "Content Fragments"] },
+    { "name": "Frontend", "keywords": ["React", "TypeScript"] }
+  ]
+}

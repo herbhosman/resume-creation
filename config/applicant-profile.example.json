@@ -1,0 +1,45 @@
+{
+  "linkedin_about": "Software engineer with experience on customer-facing web apps. Replace with your LinkedIn About summary.",
+  "career_positioning": {
+    "default_target": "Software Engineer",
+    "cover_letter_default": "Tailor per role; keep honest about level and stack fit."
+  },
+  "basics": {
+    "name": "Jane Applicant",
+    "email": "you@example.com",
+    "phone": "555-555-0100",
+    "linkedin": "https://www.linkedin.com/in/your-handle"
+  },
+  "title": "Ms.",
+  "address": {
+    "line1": "123 Main Street",
+    "line2": "",
+    "city": "Your City",
+    "state": "CA",
+    "zip": "90000",
+    "country": "United States"
+  },
+  "salary_expectation": "120000",
+  "how_did_you_hear": "LinkedIn",
+  "start_date": "2026-07-01",
+  "screening": {
+    "referred_by_employee": "No",
+    "over_18": "Yes",
+    "non_compete": "No",
+    "related_to_employee": "no",
+    "authorized_to_work": "Yes",
+    "requires_sponsorship": "No",
+    "government_or_military": "No",
+    "previously_employed": "No",
+    "certify_agree": "I agree"
+  },
+  "eeo": {
+    "decline_all": true,
+    "prefer_decline_to_self_identify": true,
+    "gender": "Decline To Self Identify",
+    "hispanic_origin": "Decline To Self Identify",
+    "race": "Decline To Self Identify",
+    "veteran": "I don't wish to answer",
+    "disability": "I do not want to answer"
+  }
+}
