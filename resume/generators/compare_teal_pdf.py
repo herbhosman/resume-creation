@@ -14,7 +14,7 @@ def _anchors(path: Path) -> dict:
     with pdfplumber.open(path) as pdf:
         words = pdf.pages[0].extract_words()
         anchors: dict[str, tuple[float, float]] = {}
-        for t in ("Herbert", "WORK", "Self-employed", "SKILLS"):
+        for t in ("Applicant", "WORK", "Self-employed", "SKILLS"):
             hits = [w for w in words if w["text"] == t]
             if hits:
                 anchors[t] = (hits[0]["x0"], hits[0]["top"])

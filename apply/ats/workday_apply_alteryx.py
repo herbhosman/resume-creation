@@ -24,6 +24,8 @@ from lib.config import (
     APPLICANT_NAME,
     APPLICANT_PHONE_DIGITS,
     CDP_URL,
+    work_history,
+    work_history_companies,
 )
 from lib.paths import resolve_applicant_profile, resolve_exports_dir
 
@@ -36,14 +38,7 @@ CDP = CDP_URL
 SALARY = "133000"
 LINKEDIN = APPLICANT_LINKEDIN
 
-COMPANIES = [
-    "Self-employed",
-    "Caesars Entertainment, Inc.",
-    "Hoodoo Digital",
-    "Pluralsight",
-    "Adobe",
-    "Brigham Young University",
-]
+COMPANIES = work_history_companies() or ["Self-employed", "Example Enterprise"]
 
 
 def pick_page(browser):

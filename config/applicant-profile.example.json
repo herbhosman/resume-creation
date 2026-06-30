@@ -4,6 +4,62 @@
     "default_target": "Software Engineer",
     "cover_letter_default": "Tailor per role; keep honest about level and stack fit."
   },
+  "resume": {
+    "employers_short": "Example Corp, Other Co",
+    "aem_summary": "Adobe Experience Manager developer with Java, HTL, dispatcher, and Content Fragments experience. Customize in applicant-profile.json.",
+    "general_summary": "Hands-on software engineer with enterprise web and API integration experience. Recent work centers on reliable delivery in remote environments.",
+    "aem_cover_letter_body": "I am applying for the {title} role. I have hands-on Adobe Experience Manager experience—including Java, HTL, Sling models, dispatcher, and Content Fragments. [Add certifications and recent freelance work here.]",
+    "freelance_aem": {
+      "summary": "Contract AEM delivery, automation, and production debugging.",
+      "highlights": [
+        "Built AEM components in Java and HTL with Sling models and OSGi.",
+        "Scoped workflow automation with human-in-the-loop guardrails."
+      ]
+    },
+    "freelance_general": {
+      "summary": "AI agents, workflow automation, and integration delivery for contract clients.",
+      "highlights": [
+        "Built scoped agents and workflow automation with human-in-the-loop guardrails.",
+        "Shipped Python services with REST APIs and operational alerts."
+      ]
+    }
+  },
+  "work_history": [
+    {
+      "title": "Freelance Software Engineer",
+      "company": "Self-employed",
+      "location": "Remote",
+      "current": true,
+      "start": ["01", "2023"],
+      "end": null,
+      "desc": "Contract delivery, integrations, and production debugging."
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Example Enterprise",
+      "location": "Remote",
+      "current": false,
+      "start": ["01", "2020"],
+      "end": ["12", "2022"],
+      "desc": "High-traffic digital experiences and cross-team delivery."
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Another Company",
+      "location": "Remote",
+      "current": false,
+      "start": ["01", "2016"],
+      "end": ["12", "2019"],
+      "desc": "Marketing platform engineering and API integrations."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example University",
+      "field": "Computer Science",
+      "graduated": "Yes"
+    }
+  ],
   "basics": {
     "name": "Jane Applicant",
     "email": "you@example.com",
@@ -17,7 +73,8 @@
     "city": "Your City",
     "state": "CA",
     "zip": "90000",
-    "country": "United States"
+    "country": "United States",
+    "county": "Your County"
   },
   "salary_expectation": "120000",
   "how_did_you_hear": "LinkedIn",

@@ -27,7 +27,13 @@ if str(ROOT) not in sys.path:
 
 from playwright.sync_api import sync_playwright
 
-from lib.config import APPLICANT_EMAIL, APPLICANT_PHONE_DIGITS
+from lib.config import (
+    APPLICANT_EMAIL,
+    APPLICANT_LAST_NAME,
+    APPLICANT_PREFERRED_NAME,
+    APPLICANT_PHONE_DIGITS,
+    linkedin_location_label,
+)
 from lib.paths import resolve_exports_dir
 
 SCRIPT_DIR = ROOT
@@ -95,9 +101,10 @@ def fill_contact(dlg, page) -> None:
         phone.first.fill(APPLICANT_PHONE_DIGITS)
     loc = dlg.get_by_label(re.compile(r"Location \(city\)", re.I))
     if loc.count() and not loc.first.input_value().strip():
-        loc.first.fill("Ventura, California, United States")
+        loc.first.fill(linkedin_location_label())
         page.wait_for_timeout(1200)
-        opt = dlg.locator('[role="option"]').filter(has_text=re.compile("Ventura", re.I))
+        city_pat = re.compile(re.escape(linkedin_location_label().split(",")[0]), re.I)
+        opt = dlg.locator('[role="option"]').filter(has_text=city_pat)
         if opt.count():
             opt.first.click(force=True)
         else:
@@ -155,7 +162,7 @@ def fill_questions(dlg, page) -> None:
     t = dlg.inner_text().lower()
     if "legal first name" in t:
         ins = dlg.locator('input[type="text"]').all()
-        vals = ["Herb", "", "Hosman"]
+        vals = [APPLICANT_PREFERRED_NAME, "", APPLICANT_LAST_NAME]
         for i, inp in enumerate(ins[:3]):
             if not inp.input_value().strip():
                 inp.fill(vals[i] if i < len(vals) else "N/A")

@@ -13,11 +13,17 @@ if str(ROOT) not in sys.path:
 from playwright.sync_api import Page
 
 from lib.config import (
+    APPLICANT_ADDRESS_LINE1,
+    APPLICANT_COUNTY,
     APPLICANT_EMAIL,
     APPLICANT_FIRST_NAME,
     APPLICANT_LAST_NAME,
     APPLICANT_LINKEDIN,
     APPLICANT_PHONE_DIGITS,
+    APPLICANT_STATE,
+    SALARY_EXPECTATION,
+    START_DATE,
+    primary_education,
 )
 
 
@@ -93,24 +99,26 @@ def fill_step1(page: Page, profile: dict, resume_pdf: Path, cover_pdf: Path) -> 
     fill_id(page, "info.email", APPLICANT_EMAIL)
     fill_id(page, "info.cellPhone", APPLICANT_PHONE_DIGITS)
     pick_combo(page, "info.smsOptedIn", "Yes")
-    fill_id(page, "public-site-address-address-1", "100 Main Street")
+    fill_id(page, "public-site-address-address-1", APPLICANT_ADDRESS_LINE1)
     fill_id(page, "public-site-address-city", addr["city"])
-    fill_id(page, "public-site-address-county", "Ventura County")
+    fill_id(page, "public-site-address-county", APPLICANT_COUNTY)
     fill_id(page, "public-site-address-zip", addr["zip"])
-    set_state(page, "CA")
+    state_abbrev = APPLICANT_STATE if len(APPLICANT_STATE) == 2 else "CA"
+    set_state(page, state_abbrev)
     d = fid(page, "info.dateAvailableToStart")
     d.click()
-    d.fill("2026-07-01")
+    d.fill(START_DATE)
     page.keyboard.press("Tab")
     page.wait_for_timeout(300)
     fill_id(page, "info.linkedIn", APPLICANT_LINKEDIN)
-    fill_id(page, "info.desiredSalaryDescription", "160000")
+    fill_id(page, "info.desiredSalaryDescription", SALARY_EXPECTATION)
     page.locator('input[name="info.howDidYouHearAboutUs"][value="LinkedIn"]').check()
     pick_combo(page, "info.haveYouWorkedWithUsBefore", "No")
 
-    fill_id(page, "educationHistory.name.0", "Brigham Young University")
-    fill_id(page, "educationHistory.areaOfStudy.0", "Information Systems")
-    pick_combo(page, "educationHistory.didYouGraduate.0", "Yes")
+    edu = primary_education()
+    fill_id(page, "educationHistory.name.0", edu.get("institution", "Example University"))
+    fill_id(page, "educationHistory.areaOfStudy.0", edu.get("field", "Computer Science"))
+    pick_combo(page, "educationHistory.didYouGraduate.0", edu.get("graduated", "Yes"))
 
     # Resume autofill may populate work history; ensure current role end handled.
     cw = fid(page, "workHistory.currentlyWorkingHere.0")

@@ -17,7 +17,7 @@ Upload **`Resume.pdf`** and **`Cover Letter.pdf`** (Teal-style from `generate_te
 - **Start date**: `info.dateAvailableToStart` is `type=date` → `2026-07-01`.
 - **Comboboxes** (`role=combobox` divs): `info.smsOptedIn`, `info.haveYouWorkedWithUsBefore`, `educationHistory.didYouGraduate.0` — open and pick from `{id}__listbox [role=option]`.
 - **Education required**: `educationHistory.name.0`, `educationHistory.areaOfStudy.0`, graduate Yes/No.
-- **Address**: street line required (e.g. `100 Main Street`); county `Ventura County`.
+- **Address**: street, city, county, and zip from `config/applicant-profile.json` → `address`
 - Resume autofill populates work history from PDF; check **Currently Working Here** on current role.
 
 ## Step 2 — Additional questions (typical)

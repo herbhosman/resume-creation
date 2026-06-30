@@ -37,7 +37,10 @@ from lib.config import (
     CDP_URL,
     JOBS_SPREADSHEET_ID,
     SKIP_COMPANIES as SKIP_COMPANIES_LIST,
+    aem_cover_letter_body,
+    aem_resume_summary,
     cover_letter_header,
+    freelance_work_highlights,
 )
 from lib.paths import ROOT as PROJECT_ROOT, resolve_aem_template, resolve_exports_dir
 
@@ -171,21 +174,12 @@ def ensure_aem_export(slug: str, company: str, title: str, desc: str = "") -> Pa
         elif re.search(r"EDS|Edge Delivery", title + desc, re.I):
             label = "AEM Developer | Edge Delivery, React, Java, and Headless Content"
         data["basics"]["label"] = label
-        data["basics"]["summary"] = (
-            "Adobe Experience Manager developer with delivery experience at Adobe, Pluralsight, "
-            "Hoodoo, and Caesars: Java, HTL, Sling models, OSGi, dispatcher, CDN, Content Fragments, "
-            "and Experience Fragments. Hands-on React on AEM components, API integrations, and "
-            "production debugging. Freelance contract AEM work plus scoped AI agents and workflow "
-            "automation with human-in-the-loop guardrails."
-        )
+        data["basics"]["summary"] = aem_resume_summary()
+        summary, highlights = freelance_work_highlights("aem")
         for job in data.get("work", []):
             if job.get("company") == "Self-employed":
-                job["summary"] = "Contract AEM delivery, AI agents, and workflow automation."
-                job["highlights"] = [
-                    "Built AEM components in Java and HTL with Sling models and OSGi for contract WCMS clients.",
-                    "Built scoped AI agents and workflow automation with human-in-the-loop guardrails.",
-                    "Used Cursor and Claude Code daily to accelerate debugging and implementation.",
-                ]
+                job["summary"] = summary
+                job["highlights"] = highlights
         resume_json.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     if not cover_md.is_file():
         cover_md.write_text(
@@ -193,9 +187,7 @@ def ensure_aem_export(slug: str, company: str, title: str, desc: str = "") -> Pa
 
 Dear {company} hiring team,
 
-I am applying for the {title} role. I have delivered Adobe Experience Manager work at Adobe, Pluralsight, Hoodoo, and Caesars—including Java, HTL, Sling models, dispatcher, Content Fragments, Experience Fragments, and React on AEM components. I hold Adobe Certified Expert credentials for AEM Sites Developer and Business Practitioner.
-
-Recent freelance work adds contract AEM components plus scoped AI agents and workflow automation. Thank you for reviewing my application.
+{aem_cover_letter_body(company, title)}
 
 Sincerely,
 {APPLICANT_NAME}

@@ -112,20 +112,13 @@ Signature / salary text inputs:
 
 ## My Experience fixes after resume parse
 
-Fill all `formField-companyName` inputs when empty. Typical order:
-
-1. Independent
-2. Caesars Entertainment, Inc.
-3. Hoodoo Digital
-4. Pluralsight
-5. Adobe
-6. Brigham Young University
+Fill all `formField-companyName` inputs when empty. Order matches `work_history` in `config/applicant-profile.json` (newest first is typical after resume parse).
 
 LinkedIn: `formField-linkedInAccount` → value from `APPLICANT_LINKEDIN_URL` in `.env`
 
 ## Screening defaults (`applicant-profile.json`)
 
-- Address: Ventura / 93001 / California / Ventura county
+- Address: values from `config/applicant-profile.json` → `address`
 - Phone: use `APPLICANT_PHONE` from `.env`, Mobile
 - Authorized to work: Yes; sponsorship: No
 - Salary: user-specified per job (GDIT used $150k–$165k band + 160000 text)

@@ -88,6 +88,7 @@ APPLICANT_CITY = env("APPLICANT_CITY") or address().get("city", "Your City")
 APPLICANT_STATE = env("APPLICANT_STATE") or address().get("state", "CA")
 APPLICANT_ZIP = env("APPLICANT_ZIP") or address().get("zip", "00000")
 APPLICANT_ADDRESS_LINE1 = env("APPLICANT_ADDRESS_LINE1") or address().get("line1", "123 Main St")
+APPLICANT_COUNTY = env("APPLICANT_COUNTY") or address().get("county", "Your County")
 APPLICANT_COUNTRY = env("APPLICANT_COUNTRY") or address().get("country", "United States")
 
 SALARY_EXPECTATION = env("SALARY_EXPECTATION") or applicant_profile().get("salary_expectation", "120000")
@@ -114,6 +115,77 @@ SKIP_COMPANIES = env_list(
 
 # ATS portal passwords (never commit real values)
 WORKDAY_PASSWORD = env("WORKDAY_PASSWORD")
+
+
+def resume_copy() -> dict:
+    return applicant_profile().get("resume", {})
+
+
+def work_history() -> list[dict]:
+    return applicant_profile().get("work_history", [])
+
+
+def work_history_companies() -> list[str]:
+    return [str(j.get("company", "")).strip() for j in work_history() if j.get("company")]
+
+
+def aem_resume_summary() -> str:
+    return resume_copy().get(
+        "aem_summary",
+        "Adobe Experience Manager developer. Customize resume.aem_summary in applicant-profile.json.",
+    )
+
+
+def general_resume_summary() -> str:
+    return resume_copy().get(
+        "general_summary",
+        "Hands-on software engineer. Customize resume.general_summary in applicant-profile.json.",
+    )
+
+
+def aem_cover_letter_body(company: str, title: str) -> str:
+    template = resume_copy().get(
+        "aem_cover_letter_body",
+        (
+            "I am applying for the {title} role. [Tailor AEM experience and certifications "
+            "in config/applicant-profile.json → resume.aem_cover_letter_body.]"
+        ),
+    )
+    return template.format(company=company, title=title)
+
+
+def freelance_work_highlights(kind: str = "aem") -> tuple[str, list[str]]:
+    key = "freelance_aem" if kind == "aem" else "freelance_general"
+    block = resume_copy().get(key, {})
+    return (
+        block.get("summary", "Contract delivery and automation."),
+        block.get(
+            "highlights",
+            ["Built features for contract clients.", "Production debugging and integrations."],
+        ),
+    )
+
+
+def education_entries() -> list[dict]:
+    return applicant_profile().get("education", [])
+
+
+def primary_education() -> dict:
+    entries = education_entries()
+    if entries:
+        return entries[0]
+    return {
+        "institution": "Example University",
+        "field": "Computer Science",
+        "graduated": "Yes",
+    }
+
+
+def linkedin_location_label() -> str:
+    state = APPLICANT_STATE
+    if len(state) == 2:
+        return f"{APPLICANT_CITY}, {state}, United States"
+    return f"{APPLICANT_CITY}, {state}, United States"
 
 
 def cover_letter_header() -> str:

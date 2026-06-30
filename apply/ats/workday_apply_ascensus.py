@@ -24,6 +24,8 @@ from lib.config import (
     APPLICANT_NAME,
     APPLICANT_PHONE_DIGITS,
     CDP_URL,
+    work_history,
+    primary_education,
 )
 from lib.paths import resolve_applicant_profile, resolve_exports_dir
 
@@ -36,53 +38,19 @@ CDP = CDP_URL
 SALARY = "150000"
 LINKEDIN = APPLICANT_LINKEDIN
 
-JOBS = [
-    {
-        "title": "Freelance Software Engineer",
-        "company": "Self-employed",
-        "location": "Ventura, CA",
-        "current": True,
-        "start": ("01", "2023"),
-        "end": None,
-        "desc": "Python services, REST API integrations, AI agent workflow automation, and production debugging for contract clients.",
-    },
-    {
-        "title": "Engineering Manager",
-        "company": "Caesars Entertainment, Inc.",
-        "location": "Remote",
-        "current": False,
-        "start": ("07", "2021"),
-        "end": ("12", "2022"),
-        "desc": "Hands-on engineering leadership for large digital customer experiences; production debugging and integration fixes.",
-    },
-    {
-        "title": "Senior Software Engineer",
-        "company": "Hoodoo Digital",
-        "location": "Salt Lake City, UT",
-        "current": False,
-        "start": ("09", "2019"),
-        "end": ("07", "2021"),
-        "desc": "Java server-side components and REST integrations with post-launch support and cross-team troubleshooting.",
-    },
-    {
-        "title": "Software Engineer",
-        "company": "Pluralsight",
-        "location": "South Jordan, UT",
-        "current": False,
-        "start": ("09", "2016"),
-        "end": ("09", "2019"),
-        "desc": "Marketing platform engineering with Salesforce, Marketo, and Adobe Target API integrations.",
-    },
-    {
-        "title": "Software Engineer",
-        "company": "Adobe",
-        "location": "Lehi, UT",
-        "current": False,
-        "start": ("03", "2012"),
-        "end": ("09", "2016"),
-        "desc": "High-traffic web application development and commerce API integrations for global marketing properties.",
-    },
-]
+JOBS = work_history()
+if not JOBS:
+    JOBS = [
+        {
+            "title": "Freelance Software Engineer",
+            "company": "Self-employed",
+            "location": "Remote",
+            "current": True,
+            "start": ("01", "2023"),
+            "end": None,
+            "desc": "Contract delivery and integrations.",
+        }
+    ]
 
 
 def pick_page(browser):
@@ -224,12 +192,13 @@ def upload_files(page: Page) -> None:
 
 
 def fill_education(page: Page) -> None:
+    edu = primary_education()
     school = page.locator("#education-6--schoolName")
     if school.count() and not school.input_value().strip():
-        school.fill("Brigham Young University")
+        school.fill(edu.get("institution", "Example University"))
     fos = page.locator("#education-6--fieldOfStudy")
     if fos.count() and not fos.input_value().strip():
-        fos.fill("Information Systems")
+        fos.fill(edu.get("field", "Computer Science"))
     degree_btn = page.locator("#education-6--degree")
     if degree_btn.count() and "select one" in degree_btn.inner_text().lower():
         degree_btn.click(force=True)

@@ -21,15 +21,21 @@ from lib.config import (
     APPLICANT_ADDRESS_LINE1,
     APPLICANT_CITY,
     APPLICANT_EMAIL,
+    APPLICANT_FIRST_NAME,
+    APPLICANT_LAST_NAME,
     APPLICANT_LINKEDIN,
     APPLICANT_NAME,
     APPLICANT_PHONE_DIGITS,
+    APPLICANT_PREFERRED_NAME,
     APPLICANT_STATE,
     APPLICANT_ZIP,
     CDP_URL,
     JOBS_SPREADSHEET_ID,
     SKIP_COMPANIES as SKIP_COMPANIES_LIST,
     cover_letter_header,
+    freelance_work_highlights,
+    general_resume_summary,
+    linkedin_location_label,
 )
 from lib.paths import resolve_exports_dir
 
@@ -127,22 +133,12 @@ def ensure_export(slug: str, company: str, title: str) -> Path:
         shutil.copy2(TEMPLATE / "resume.json", resume_json)
         data = json.loads(resume_json.read_text(encoding="utf-8"))
         data["basics"]["label"] = label_for_title(title)
-        data["basics"]["summary"] = (
-            "Hands-on software engineer with enterprise web and API integration experience at "
-            "Adobe, Pluralsight, Hoodoo, and Caesars. Recent freelance work centers on scoped AI "
-            "agents, workflow automation, Python services, and REST integrations—with "
-            "human-in-the-loop guardrails and log-driven debugging. Comfortable shipping "
-            "reliable features, owning defined scopes end-to-end, and partnering with product "
-            "and external teams in fully remote environments."
-        )
+        data["basics"]["summary"] = general_resume_summary()
+        summary, highlights = freelance_work_highlights("general")
         for job in data.get("work", []):
             if job.get("company") == "Self-employed":
-                job["summary"] = "AI agents, workflow automation, and integration delivery for contract clients."
-                job["highlights"] = [
-                    "Built scoped AI agents and workflow automation with human-in-the-loop guardrails; traced failures across prompts, tool calls, and backend integrations.",
-                    "Shipped Python services with REST APIs, webhook-style integrations, and operational alerts; reproduced production issues from logs and user reports.",
-                    "Used Cursor and Claude Code daily to accelerate debugging, analysis, and implementation while keeping human review on correctness.",
-                ]
+                job["summary"] = summary
+                job["highlights"] = highlights
         resume_json.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
     if not cover_md.is_file():
@@ -207,9 +203,10 @@ def fill_contact(dlg, page) -> None:
         phone.first.fill(APPLICANT_PHONE_DIGITS)
     loc = dlg.get_by_label(re.compile(r"Location \(city\)", re.I))
     if loc.count() and not loc.first.input_value().strip():
-        loc.first.fill("Ventura, California, United States")
+        loc.first.fill(linkedin_location_label())
         page.wait_for_timeout(1200)
-        opt = dlg.locator('[role="option"]').filter(has_text=re.compile("Ventura", re.I))
+        city_pat = re.compile(re.escape(APPLICANT_CITY), re.I)
+        opt = dlg.locator('[role="option"]').filter(has_text=city_pat)
         if opt.count():
             opt.first.click(force=True)
         else:
@@ -221,8 +218,8 @@ def fill_questions(dlg, page) -> None:
     t = dlg.inner_text().lower()
     if "legal first name" in t:
         for label, val in [
-            (r"legal first name", "Herb"),
-            (r"legal last name", "Hosman"),
+            (r"legal first name", APPLICANT_PREFERRED_NAME),
+            (r"legal last name", APPLICANT_LAST_NAME),
             (r"Address Line 1", APPLICANT_ADDRESS_LINE1),
             (r"City", APPLICANT_CITY),
             (r"Postal Code", APPLICANT_ZIP),
@@ -238,7 +235,7 @@ def fill_questions(dlg, page) -> None:
             continue
         if re.search(r"^State", lbl):
             try:
-                sel.select_option(label="California")
+                sel.select_option(label=APPLICANT_STATE if len(APPLICANT_STATE) > 2 else "California")
             except Exception:
                 pass
         elif re.search(r"authorized", lbl, re.I):

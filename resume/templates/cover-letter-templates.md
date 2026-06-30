@@ -1,6 +1,6 @@
 # Cover letter templates
 
-See `.cursor/rules/job-application-positioning.mdc` for when to use each.
+See `.cursor/rules/job-application-positioning.mdc` for when to use each (if present in your workspace).
 
 ## Default (SE I/II, general IC)
 
@@ -9,9 +9,9 @@ Use for non-Adobe/AEM applications. Replace bracketed placeholders.
 ```
 [Opening: why this role/company — one short paragraph]
 
-My background is deep in Adobe Experience Cloud—AEM, enterprise integrations, and high-traffic marketing web at Adobe, Pluralsight, Hoodoo (Walmart, LinkedIn, CenturyLink), and Caesars. I'm applying here because I want to work hands-on in [THEIR STACK / DOMAIN], and that's where my interests are now—not because I'm looking for another CMS-only lane.
+My background is [YOUR DOMAIN / STACK] at [EMPLOYER A, EMPLOYER B]. I'm applying here because I want to work hands-on in [THEIR STACK / DOMAIN]—that's where my interests are now.
 
-I'm direct that my years in the field may be more than you typically see for a [Software Engineer I/II] posting. What I bring is judgment on integrations, production debugging, and shipping under real constraints—while still writing code every week. Since going freelance I've [recent hands-on work matched to posting].
+I'm direct that my years in the field may be more than you typically see for a [Software Engineer I/II] posting. What I bring is judgment on integrations, production debugging, and shipping under real constraints—while still writing code every week. [Recent hands-on work matched to posting.]
 
 [Stack honesty: through-line skills + what you're actively building; no invented tenure]
 
@@ -33,3 +33,5 @@ Do **not** use the stack-shift paragraph. Lead with ecosystem fit, certification
 
 I'd welcome the chance to [specific contribution]. Thank you for your consideration.
 ```
+
+Per-job auto-generated letters also read `resume.aem_cover_letter_body` from `config/applicant-profile.json`.
