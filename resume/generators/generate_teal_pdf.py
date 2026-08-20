@@ -20,6 +20,7 @@ from generate_ats_pdf import _wrap_lines
 FONT_DIR = Path(__file__).resolve().parents[2] / "fonts"
 FONT = "Poppins"
 
+ACCENT_RED = (232, 49, 49)
 ACCENT_MUSTARD = (198, 156, 47)
 TEXT_DARK = (20, 20, 20)
 TEXT_MUTED = (40, 40, 40)
@@ -108,8 +109,17 @@ class TealPDF(FPDF):
         self.set_margins(PAGE_MARGIN_LR, PAGE_MARGIN_TOP, PAGE_MARGIN_LR)
 
 
-def draw_header_bar(pdf: TealPDF) -> None:
-    pdf.set_fill_color(*ACCENT_MUSTARD)
+def parse_accent(name: str) -> tuple[int, int, int]:
+    key = name.strip().lower()
+    if key in ("red", "teal"):
+        return ACCENT_RED
+    if key in ("mustard", "gold"):
+        return ACCENT_MUSTARD
+    raise ValueError(f"Unknown accent {name!r}; use red or mustard")
+
+
+def draw_header_bar(pdf: TealPDF, accent: tuple[int, int, int]) -> None:
+    pdf.set_fill_color(*accent)
     pdf.rect(
         PAGE_MARGIN_LR,
         HEADER_BAR_TOP,
@@ -317,10 +327,15 @@ def _col_cell(
     pdf.multi_cell(w, lh, _teal_safe(text), align="L", new_x="LEFT", new_y="NEXT")
 
 
-def build_teal_pdf(data: dict, dest: Path) -> None:
+def build_teal_pdf(
+    data: dict,
+    dest: Path,
+    *,
+    accent: tuple[int, int, int] = ACCENT_MUSTARD,
+) -> None:
     pdf = TealPDF()
     pdf.add_page()
-    draw_header_bar(pdf)
+    draw_header_bar(pdf, accent)
 
     basics = data.get("basics") or {}
     left_x = PAGE_MARGIN_LR
@@ -360,7 +375,7 @@ def build_teal_pdf(data: dict, dest: Path) -> None:
             bold=True,
             size=SECTION_PT,
             lh=LINE_HEIGHT + 0.4,
-            color=ACCENT_MUSTARD,
+            color=accent,
         )
         skills_end_y = _render_skills_column(
             pdf,
@@ -386,12 +401,14 @@ def build_teal_pdf(data: dict, dest: Path) -> None:
         bold=True,
         size=SECTION_PT,
         lh=LINE_HEIGHT + 0.4,
-        color=ACCENT_MUSTARD,
+        color=accent,
     )
     pdf.ln(2)
 
     jobs_start_y = pdf.get_y()
     page1_count = _fit_page1_job_count(work, jobs_start_y, _page_bottom(pdf), LEFT_COL_W)
+    # Current role + Caesars always stay on page 1. Tighten copy if they do not fit.
+    page1_count = max(page1_count, min(2, len(work)))
     page1_jobs = work[:page1_count]
     page2_jobs = work[page1_count:]
 
@@ -412,7 +429,7 @@ def build_teal_pdf(data: dict, dest: Path) -> None:
             bold=True,
             size=SECTION_PT,
             lh=LINE_HEIGHT + 0.4,
-            color=ACCENT_MUSTARD,
+            color=accent,
         )
         _render_education_column(
             pdf,
@@ -443,7 +460,7 @@ def build_teal_pdf(data: dict, dest: Path) -> None:
                 bold=True,
                 size=SECTION_PT,
                 lh=LINE_HEIGHT + 0.4,
-                color=ACCENT_MUSTARD,
+                color=accent,
             )
             pdf.ln(1)
             for c in certs:
@@ -474,13 +491,19 @@ def main() -> int:
     p = argparse.ArgumentParser(description="JSON Resume -> Teal-style PDF")
     p.add_argument("--json", type=Path, default=root / "resume" / "resume.json")
     p.add_argument("--out", type=Path, default=root / "resume" / "resume-teal.pdf")
+    p.add_argument(
+        "--accent",
+        choices=("mustard", "gold", "red", "teal"),
+        default="mustard",
+        help="Header bar and section accent color (red = Teal export default)",
+    )
     args = p.parse_args()
     jp = Path(args.json)
     if not jp.is_file():
         print(f"Missing JSON: {jp}", file=sys.stderr)
         return 1
     data = json.loads(jp.read_text(encoding="utf-8"))
-    build_teal_pdf(data, Path(args.out))
+    build_teal_pdf(data, Path(args.out), accent=parse_accent(args.accent))
     print(Path(args.out).resolve())
     return 0
 
